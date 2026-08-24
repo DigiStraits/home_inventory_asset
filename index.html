@@ -1,0 +1,3483 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DigitalStraits - Home Inventory & Asset Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #8b2626;
+        --primary-dark: #6b1818;
+        --primary-light: #a94242;
+        --secondary: #a89a8f;
+        --accent: #d4876a;
+        --accent-light: #e5a87f;
+        --success: #7a9b7f;
+        --warning: #d4876a;
+        --danger: #b56b5f;
+
+        --bg-light: #f5f3f0;
+        --bg-card-light: #ffffff;
+        --text-light: #3a3a3a;
+        --border-light: #e8e2dc;
+
+        --bg-dark: #2a2a2a;
+        --bg-card-dark: #3a3a3a;
+        --text-dark: #e8e8e8;
+        --border-dark: #4a4a4a;
+
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background-color: var(--bg-light);
+        color: var(--text-light);
+        line-height: 1.6;
+        transition: var(--transition);
+      }
+
+      body.dark-mode {
+        background-color: var(--bg-dark);
+        color: var(--text-dark);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Lora", serif;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+
+      .container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 280px;
+        background: var(--bg-card-light);
+        border-right: 2px solid var(--primary);
+        padding: 30px 0;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
+        overflow-y: auto;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .sidebar {
+        background: var(--bg-card-dark);
+        border-right: 2px solid var(--primary-light);
+      }
+
+      .sidebar::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      .sidebar::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 3px;
+      }
+
+      .sidebar-header {
+        padding: 0 20px 30px;
+        border-bottom: 1px solid var(--border-light);
+        margin-bottom: 20px;
+      }
+
+      body.dark-mode .sidebar-header {
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .logo {
+        font-family: "Lora", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+      }
+
+      .logo-accent {
+        display: block;
+        width: 30px;
+        height: 3px;
+        background: var(--primary);
+        margin-bottom: 12px;
+        border-radius: 2px;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--secondary);
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .nav-menu {
+        flex: 1;
+        padding: 0 10px;
+      }
+
+      .nav-section {
+        margin-bottom: 25px;
+      }
+
+      .nav-section-title {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--primary);
+        font-weight: 700;
+        padding: 0 16px;
+        margin-bottom: 8px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        margin-bottom: 6px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--text-light);
+        width: 100%;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .nav-item {
+        color: var(--text-dark);
+      }
+
+      .nav-item:hover {
+        background: rgba(139, 38, 38, 0.1);
+      }
+
+      .nav-item.active {
+        background: rgba(139, 38, 38, 0.15);
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .nav-icon {
+        font-size: 18px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .sidebar-footer {
+        padding: 20px;
+        border-top: 1px solid var(--border-light);
+        margin-top: auto;
+      }
+
+      body.dark-mode .sidebar-footer {
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .info-section {
+        margin-bottom: 20px;
+      }
+
+      .info-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .info-link {
+        display: block;
+        padding: 8px 0;
+        font-size: 13px;
+        color: var(--primary);
+        text-decoration: none;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .info-link:hover {
+        color: var(--primary-light);
+        text-decoration: underline;
+      }
+
+      .footer-text {
+        font-size: 11px;
+        color: var(--secondary);
+        text-align: center;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      body.dark-mode .footer-text {
+        border-top: 1px solid var(--border-dark);
+      }
+
+      /* MAIN CONTENT */
+      .main {
+        flex: 1;
+        margin-left: 280px;
+        padding: 0;
+        overflow-y: auto;
+      }
+
+      .header {
+        background: var(--bg-card-light);
+        border-bottom: 1px solid var(--border-light);
+        padding: 24px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .header {
+        background: var(--bg-card-dark);
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .header-title {
+        font-family: "Lora", serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .header-controls {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .mode-toggle {
+        width: 50px;
+        height: 28px;
+        background: var(--border-light);
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        padding: 2px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      body.dark-mode .mode-toggle {
+        background: var(--primary);
+      }
+
+      .mode-toggle::after {
+        content: "☀️";
+        position: absolute;
+        left: 4px;
+        font-size: 14px;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .mode-toggle::after {
+        content: "🌙";
+        left: auto;
+        right: 4px;
+      }
+
+      .content {
+        padding: 40px;
+        max-width: 1400px;
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* DASHBOARD */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+      }
+
+      .metric-card {
+        background: var(--bg-card-light);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 24px;
+        position: relative;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .metric-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--primary);
+      }
+
+      body.dark-mode .metric-card {
+        background: var(--bg-card-dark);
+        border: 1px solid var(--border-dark);
+      }
+
+      .metric-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(139, 38, 38, 0.15);
+      }
+
+      .metric-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--secondary);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .metric-value {
+        font-family: "Lora", serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: var(--primary);
+        line-height: 1.1;
+        margin-bottom: 8px;
+      }
+
+      .metric-subtext {
+        font-size: 12px;
+        color: var(--text-light);
+      }
+
+      body.dark-mode .metric-subtext {
+        color: var(--text-dark);
+      }
+
+      .metric-card.warning .metric-value {
+        color: var(--warning);
+      }
+
+      .metric-card.warning::before {
+        background: var(--warning);
+      }
+
+      .metric-card.danger .metric-value {
+        color: var(--danger);
+      }
+
+      .metric-card.danger::before {
+        background: var(--danger);
+      }
+
+      .metric-card.success .metric-value {
+        color: var(--success);
+      }
+
+      .metric-card.success::before {
+        background: var(--success);
+      }
+
+      /* CHARTS */
+      .chart-container {
+        background: var(--bg-card-light);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 28px;
+        margin-bottom: 20px;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .chart-container {
+        background: var(--bg-card-dark);
+        border: 1px solid var(--border-dark);
+      }
+
+      .chart-title {
+        font-family: "Lora", serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      /* CONTROLS */
+      .controls {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 11px 18px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(139, 38, 38, 0.3);
+      }
+
+      .btn-secondary {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .btn-secondary:hover {
+        background: #988879;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1.5px solid var(--primary);
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .btn-outline:hover {
+        background: rgba(139, 38, 38, 0.08);
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 250px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid var(--border-light);
+        border-radius: 8px;
+        font-size: 14px;
+        background: var(--bg-card-light);
+        color: var(--text-light);
+        transition: var(--transition);
+      }
+
+      body.dark-mode .search-box input {
+        border: 1.5px solid var(--border-dark);
+        background: var(--bg-card-dark);
+        color: var(--text-dark);
+      }
+
+      .search-box input::placeholder {
+        color: var(--secondary);
+      }
+
+      .search-box input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(139, 38, 38, 0.1);
+      }
+
+      .filter-select {
+        padding: 11px 14px;
+        border: 1.5px solid var(--border-light);
+        border-radius: 8px;
+        font-size: 14px;
+        background: var(--bg-card-light);
+        color: var(--text-light);
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      body.dark-mode .filter-select {
+        border: 1.5px solid var(--border-dark);
+        background: var(--bg-card-dark);
+        color: var(--text-dark);
+      }
+
+      .filter-select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      /* TABLE */
+      .table-wrapper {
+        background: var(--bg-card-light);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .table-wrapper {
+        background: var(--bg-card-dark);
+        border: 1px solid var(--border-dark);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      thead {
+        background: rgba(139, 38, 38, 0.08);
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      body.dark-mode thead {
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      th {
+        padding: 14px 16px;
+        text-align: left;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: "Lora", serif;
+      }
+
+      td {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border-light);
+        color: var(--text-light);
+      }
+
+      body.dark-mode td {
+        border-bottom: 1px solid var(--border-dark);
+        color: var(--text-dark);
+      }
+
+      tr:hover {
+        background: rgba(139, 38, 38, 0.04);
+      }
+
+      body.dark-mode tr:hover {
+        background: rgba(139, 38, 38, 0.12);
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        margin-right: 6px;
+        font-size: 12px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .btn-edit {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-edit:hover {
+        background: var(--primary-dark);
+      }
+
+      .btn-delete {
+        background: var(--danger);
+        color: white;
+      }
+
+      .btn-delete:hover {
+        background: #9c5653;
+      }
+
+      .img-thumbnail {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 1px solid var(--border-light);
+      }
+
+      /* MODAL */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      .modal-content {
+        background: var(--bg-card-light);
+        margin: 50px auto;
+        padding: 35px;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 700px;
+        max-height: 85vh;
+        overflow-y: auto;
+        transition: var(--transition);
+        border-top: 4px solid var(--primary);
+      }
+
+      body.dark-mode .modal-content {
+        background: var(--bg-card-dark);
+      }
+
+      .modal.active {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .modal-title {
+        font-family: "Lora", serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .close-modal {
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: var(--text-light);
+        line-height: 1;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      body.dark-mode .close-modal {
+        color: var(--text-dark);
+      }
+
+      .close-modal:hover {
+        color: var(--danger);
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-light);
+        font-size: 14px;
+      }
+
+      body.dark-mode label {
+        color: var(--text-dark);
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1.5px solid var(--border-light);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        background: var(--bg-light);
+        color: var(--text-light);
+        transition: var(--transition);
+      }
+
+      body.dark-mode input,
+      body.dark-mode select,
+      body.dark-mode textarea {
+        background: var(--bg-dark);
+        border: 1.5px solid var(--border-dark);
+        color: var(--text-dark);
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(139, 38, 38, 0.1);
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .modal-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border-light);
+      }
+
+      body.dark-mode .modal-buttons {
+        border-top: 1px solid var(--border-dark);
+      }
+
+      /* EMPTY STATE */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+
+      .empty-icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+
+      .empty-text {
+        font-family: "Lora", serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-light);
+        margin-bottom: 10px;
+      }
+
+      body.dark-mode .empty-text {
+        color: var(--text-dark);
+      }
+
+      .empty-subtext {
+        font-size: 14px;
+        color: var(--secondary);
+        margin-bottom: 20px;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--primary);
+        color: white;
+        padding: 14px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(139, 38, 38, 0.25);
+        animation: slideIn 0.3s ease-out;
+        z-index: 3000;
+        font-weight: 600;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .toast.success {
+        background: var(--success);
+      }
+
+      .toast.error {
+        background: var(--danger);
+      }
+
+      .toast.warning {
+        background: var(--warning);
+      }
+
+      /* BADGE */
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .badge-success {
+        background: rgba(122, 155, 127, 0.2);
+        color: var(--success);
+      }
+
+      .badge-warning {
+        background: rgba(212, 135, 106, 0.2);
+        color: var(--warning);
+      }
+
+      .badge-danger {
+        background: rgba(181, 107, 95, 0.2);
+        color: var(--danger);
+      }
+
+      /* DONUT CHARTS */
+      .donut-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .donut-card {
+        background: var(--bg-card-light);
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        padding: 28px;
+        transition: var(--transition);
+      }
+
+      body.dark-mode .donut-card {
+        background: var(--bg-card-dark);
+        border-color: var(--border-dark);
+      }
+
+      .donut-card-title {
+        font-family: "Lora", serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .donut-content {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        min-height: 190px;
+      }
+
+      .donut-wrap {
+        width: 150px;
+        height: 150px;
+        flex: 0 0 150px;
+        position: relative;
+      }
+
+      .donut {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        position: relative;
+      }
+
+      .donut::after {
+        content: "";
+        position: absolute;
+        inset: 29px;
+        background: var(--bg-card-light);
+        border-radius: 50%;
+      }
+
+      body.dark-mode .donut::after {
+        background: var(--bg-card-dark);
+      }
+
+      .donut-center {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .donut-total {
+        font-family: "Lora", serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--primary);
+        line-height: 1.1;
+      }
+
+      .donut-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--secondary);
+        font-weight: 700;
+        margin-top: 4px;
+      }
+
+      .donut-legend {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .donut-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 13px;
+      }
+
+      .donut-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: 0 0 10px;
+      }
+
+      .donut-legend-name {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .donut-legend-value {
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      @media (max-width: 600px) {
+        .donut-content {
+          flex-direction: column;
+          justify-content: center;
+        }
+        .donut-legend {
+          width: 100%;
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1024px) {
+        .sidebar {
+          width: 240px;
+        }
+        .main {
+          margin-left: 240px;
+        }
+        .dashboard-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 220px;
+        }
+        .main {
+          margin-left: 220px;
+        }
+        .content {
+          padding: 20px;
+        }
+        .header {
+          padding: 16px 20px;
+        }
+        .header-title {
+          font-size: 22px;
+        }
+        .dashboard-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          flex-direction: column;
+        }
+        .search-box {
+          min-width: 100%;
+        }
+        table {
+          font-size: 12px;
+        }
+        td,
+        th {
+          padding: 10px;
+        }
+      }
+
+      .icon-option {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid var(--border-light);
+        border-radius: 8px;
+        background: var(--bg-card-light);
+        cursor: pointer;
+        font-size: 28px;
+        text-align: center;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+      }
+
+      body.dark-mode .icon-option {
+        background: var(--bg-card-dark);
+        border-color: var(--border-dark);
+      }
+
+      .icon-option:hover {
+        transform: scale(1.05);
+        border-color: var(--primary);
+      }
+
+      .icon-option.selected {
+        border-color: var(--primary);
+        background: rgba(139, 38, 38, 0.1);
+      }
+
+      .category-icon {
+        font-size: 24px;
+        text-align: center;
+      }
+
+      @media (max-width: 600px) {
+        .sidebar {
+          width: 0;
+          transform: translateX(-100%);
+        }
+        .main {
+          margin-left: 0;
+        }
+        .sidebar.active {
+          width: 200px;
+          transform: translateX(0);
+        }
+        .metric-value {
+          font-size: 28px;
+        }
+        .modal-content {
+          width: 95%;
+          margin: 20px auto;
+          padding: 20px;
+        }
+        .metric-card::before {
+          width: 2px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-accent"></div>
+          <div class="logo">DigitalStraits</div>
+          <div class="subtitle">Home Inventory & Asset Tracker</div>
+        </div>
+
+        <div class="nav-menu">
+          <div class="nav-section">
+            <div class="nav-section-title">Overview</div>
+            <button class="nav-item active" data-tab="dashboard">
+              <span class="nav-icon">📊</span>
+              Dashboard
+            </button>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-section-title">Management</div>
+            <button class="nav-item" data-tab="inventory">
+              <span class="nav-icon">📦</span>
+              Inventory
+            </button>
+            <button class="nav-item" data-tab="warranty">
+              <span class="nav-icon">🛡️</span>
+              Warranty
+            </button>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-section-title">Analysis</div>
+            <button class="nav-item" data-tab="reports">
+              <span class="nav-icon">📈</span>
+              Reports
+            </button>
+          </div>
+
+          <div class="nav-section">
+            <div class="nav-section-title">Tools</div>
+            <button class="nav-item" id="manageCategoriesBtn" data-tab="categories">
+              <span class="nav-icon">🏷️</span>
+              Manage Categories
+            </button>
+            <button class="nav-item" id="backupBtn">
+              <span class="nav-icon">💾</span>
+              Backup Data
+            </button>
+            <button class="nav-item" id="restoreBtn">
+              <span class="nav-icon">📂</span>
+              Restore Data
+            </button>
+            <button class="nav-item" id="exportCSVBtn">
+              <span class="nav-icon">📤</span>
+              Export to CSV
+            </button>
+            <button class="nav-item" id="exportPDFBtn">
+              <span class="nav-icon">📊</span>
+              Export to PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="info-section">
+            <div class="info-label">Info</div>
+            <a href="#" class="info-link" id="aboutLink">About</a>
+          </div>
+          <div class="footer-text">DigitalStraits © 2026</div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="main">
+        <div class="header">
+          <h1 class="header-title" id="pageTitle">Dashboard</h1>
+          <div class="header-controls">
+            <button class="mode-toggle" id="modeToggle" title="Toggle dark mode"></button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- DASHBOARD TAB -->
+          <div class="tab-content active" id="dashboard">
+            <div class="dashboard-grid" id="dashboardMetrics"></div>
+
+            <div class="donut-grid">
+              <div class="donut-card">
+                <h3 class="donut-card-title">Inventory by Category</h3>
+                <div id="dashboardCategoryDonut"></div>
+              </div>
+              <div class="donut-card">
+                <h3 class="donut-card-title">Warranty Status</h3>
+                <div id="dashboardWarrantyDonut"></div>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Distribution by Room</h3>
+              <div id="roomChart"></div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Distribution by Category</h3>
+              <div id="categoryChart"></div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Warranty Status Overview</h3>
+              <div id="warrantyChart"></div>
+            </div>
+          </div>
+
+          <!-- INVENTORY TAB -->
+          <div class="tab-content" id="inventory">
+            <div class="controls">
+              <button class="btn btn-primary" id="addItemBtn"><span>➕</span> Add Item</button>
+              <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search items by name, brand, model..." />
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table id="inventoryTable">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Item Name</th>
+                    <th>Room</th>
+                    <th>Category</th>
+                    <th>Purchase Price</th>
+                    <th>Current Value</th>
+                    <th>Warranty</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- WARRANTY TAB -->
+          <div class="tab-content" id="warranty">
+            <div class="controls">
+              <button class="btn btn-primary" id="addWarrantyBtn"><span>➕</span> Add Warranty</button>
+              <div class="search-box">
+                <input type="text" id="warrantySearchInput" placeholder="Search warranties by item name..." />
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table id="warrantyTable">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Provider</th>
+                    <th>Start Date</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>Days Remaining</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="warrantyBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- REPORTS TAB -->
+          <div class="tab-content" id="reports">
+            <div class="dashboard-grid" id="reportMetrics"></div>
+
+            <div class="donut-grid">
+              <div class="donut-card">
+                <h3 class="donut-card-title">Inventory by Category</h3>
+                <div id="reportCategoryDonut"></div>
+              </div>
+              <div class="donut-card">
+                <h3 class="donut-card-title">Warranty Status</h3>
+                <div id="reportWarrantyDonut"></div>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Inventory Distribution by Room</h3>
+              <div id="reportRoomChart"></div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Inventory Distribution by Category</h3>
+              <div id="reportCategoryChart"></div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Top 10 Most Valuable Items</h3>
+              <div id="valuableItemsChart"></div>
+            </div>
+
+            <div class="chart-container">
+              <h3 class="chart-title">Monthly Purchase Activity</h3>
+              <div id="trendChart"></div>
+            </div>
+          </div>
+
+          <!-- CATEGORIES TAB -->
+          <div class="tab-content" id="categories">
+            <div class="controls">
+              <button class="btn btn-primary" id="addCategoryBtn"><span>➕</span> Add Category</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table id="categoriesTable">
+                <thead>
+                  <tr>
+                    <th>Icon</th>
+                    <th>Category Name</th>
+                    <th>Items Count</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="modal" id="itemModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Add New Item</h2>
+          <button type="button" class="close-modal" id="closeItemModal">&times;</button>
+        </div>
+        <form id="itemForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemName">Item Name *</label>
+              <input type="text" id="itemName" required />
+            </div>
+            <div class="form-group">
+              <label for="itemRoom">Room *</label>
+              <select id="itemRoom" required></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemCategory">Category *</label>
+              <select id="itemCategory" required></select>
+            </div>
+            <div class="form-group">
+              <label for="itemBrand">Brand</label>
+              <input type="text" id="itemBrand" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemModel">Model</label>
+              <input type="text" id="itemModel" />
+            </div>
+            <div class="form-group">
+              <label for="itemSerial">Serial Number</label>
+              <input type="text" id="itemSerial" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemPurchaseDate">Purchase Date *</label>
+              <input type="date" id="itemPurchaseDate" required />
+            </div>
+            <div class="form-group">
+              <label for="itemPurchasePrice">Purchase Price ($) *</label>
+              <input type="number" id="itemPurchasePrice" step="0.01" min="0" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemCurrentValue">Current Value ($) *</label>
+              <input type="number" id="itemCurrentValue" step="0.01" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="itemCondition">Condition</label>
+              <select id="itemCondition">
+                <option value="Excellent">Excellent</option>
+                <option value="Good" selected>Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="itemStore">Store/Place Purchased</label>
+            <input type="text" id="itemStore" />
+          </div>
+
+          <div class="form-group">
+            <label for="itemPhoto">Photo Upload</label>
+            <input type="file" id="itemPhoto" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label for="itemNotes">Notes</label>
+            <textarea id="itemNotes" placeholder="Add any additional notes about this item..."></textarea>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-outline" id="cancelItemBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveItemBtn">Save Item</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="warrantyModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">Add Warranty</h2>
+          <button class="close-modal" id="closeWarrantyModal">&times;</button>
+        </div>
+        <form id="warrantyForm">
+          <div class="form-group">
+            <label for="warrantyItem">Item *</label>
+            <select id="warrantyItem" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="warrantyProvider">Warranty Provider</label>
+              <input type="text" id="warrantyProvider" placeholder="e.g., Manufacturer, AppleCare, etc." />
+            </div>
+            <div class="form-group">
+              <label for="warrantyStartDate">Start Date</label>
+              <input type="date" id="warrantyStartDate" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="warrantyExpiryDate">Expiry Date *</label>
+            <input type="date" id="warrantyExpiryDate" required />
+          </div>
+
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-outline" id="cancelWarrantyBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Warranty</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="aboutModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">About DigitalStraits</h2>
+          <button class="close-modal" id="closeAboutModal">&times;</button>
+        </div>
+        <p style="margin-bottom: 16px; color: var(--text-light)"><strong>Home Inventory & Asset Tracker</strong> is your comprehensive solution for managing, tracking, and protecting your valuable household items and assets.</p>
+        <p style="margin-bottom: 16px; color: var(--text-light)">
+          Document everything from furniture to electronics, track warranties, monitor depreciation, and generate detailed reports—all stored securely on your device with no cloud dependencies or subscriptions required.
+        </p>
+        <h3 style="margin-top: 20px; margin-bottom: 12px; color: var(--primary); font-family: &quot;Lora&quot;, serif">Core Features</h3>
+        <ul style="margin-left: 20px; color: var(--text-light); line-height: 1.8">
+          <li>Complete home inventory management with photo upload</li>
+          <li>Warranty tracking with automatic expiry alerts</li>
+          <li>Asset valuation and depreciation tracking</li>
+          <li>Advanced search and multi-filter capabilities</li>
+          <li>Comprehensive financial and inventory reports</li>
+          <li>CSV and PDF export for sharing and records</li>
+          <li>Automatic backup and restore functionality</li>
+          <li>Dark and light mode for comfortable viewing</li>
+          <li>Fully responsive on desktop, tablet, and mobile</li>
+        </ul>
+        <p style="margin-top: 20px; font-size: 12px; color: var(--secondary)">Version 1.0 © 2026 DigitalStraits. All data is stored locally on your device.</p>
+      </div>
+    </div>
+
+    <div class="modal" id="imageModal">
+      <div class="modal-content" style="background: transparent; border: none; max-width: 600px">
+        <button class="close-modal" id="closeImageModal">&times;</button>
+        <img id="modalImage" style="width: 100%; border-radius: 12px" />
+      </div>
+    </div>
+
+    <div class="modal" id="pdfBrandingModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title">PDF Report Branding</h2>
+          <button class="close-modal" id="closePdfBrandingModal">&times;</button>
+        </div>
+        <form id="pdfBrandingForm">
+          <div class="form-group">
+            <label for="reportTitle">Report Title *</label>
+            <input type="text" id="reportTitle" placeholder="e.g., My Home Inventory Report" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reportBrandName">Organization/Name</label>
+            <input type="text" id="reportBrandName" placeholder="e.g., John Smith's Home" />
+          </div>
+
+          <div class="form-group">
+            <label for="reportDate">Include Date</label>
+            <input type="checkbox" id="reportDate" checked style="width: auto; margin-right: 8px" />
+            <span>Add generation date to report</span>
+          </div>
+
+          <div class="form-group">
+            <label for="reportIncludeSummary">Include Summary Metrics</label>
+            <input type="checkbox" id="reportIncludeSummary" checked style="width: auto; margin-right: 8px" />
+            <span>Add financial summary to report</span>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-outline" id="cancelPdfBrandingBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Export PDF</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal" id="categoryModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="categoryModalTitle">Add Category</h2>
+          <button class="close-modal" id="closeCategoryModal">&times;</button>
+        </div>
+        <form id="categoryForm">
+          <div class="form-group">
+            <label for="categoryName">Category Name *</label>
+            <input type="text" id="categoryName" required />
+          </div>
+
+          <div class="form-group">
+            <label>Select Icon *</label>
+            <div id="iconSelector" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 12px">
+              <!-- Icons will be populated by JavaScript -->
+            </div>
+            <input type="hidden" id="selectedIcon" />
+          </div>
+
+          <div class="modal-buttons">
+            <button type="button" class="btn btn-outline" id="cancelCategoryBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Category</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // DATA MANAGEMENT
+      class HomeInventoryTracker {
+        constructor() {
+          this.items = [];
+          this.warranties = [];
+          this.rooms = ["Living Room", "Bedroom", "Kitchen", "Bathroom", "Garage", "Office", "Dining Room", "Other"];
+          this.defaultCategories = [
+            { name: "Furniture", icon: "🪑" },
+            { name: "Electronics", icon: "💻" },
+            { name: "Appliances", icon: "🔧" },
+            { name: "Kitchen", icon: "🍽️" },
+            { name: "Clothing", icon: "👕" },
+            { name: "Tools", icon: "🔨" },
+            { name: "Décor", icon: "🖼️" },
+            { name: "Jewelry", icon: "💎" },
+            { name: "Sports", icon: "⚽" },
+            { name: "Baby/Kids", icon: "👶" },
+            { name: "Other", icon: "📦" },
+          ];
+          this.categories = [];
+          this.loadData();
+          this.initializeCategories();
+          this.loadDemoDataIfFirstUse();
+        }
+
+        initializeCategories() {
+          if (this.categories.length === 0) {
+            this.categories = JSON.parse(JSON.stringify(this.defaultCategories));
+            this.saveData();
+          }
+        }
+
+
+        loadDemoDataIfFirstUse() {
+          // Pre-populate the tracker once so new users can immediately explore
+          // the dashboard, inventory, warranty and reports. Never overwrite
+          // existing user data, and never re-seed after the first launch.
+          const demoLoaded = localStorage.getItem("homeInventoryDemoLoaded");
+          if (demoLoaded === "true") return;
+
+          if (this.items.length === 0 && this.warranties.length === 0) {
+            this.items = [
+              {
+                id: "demo-item-1",
+                name: "65-inch Smart TV",
+                room: "Living Room",
+                category: "Electronics",
+                brand: "Samsung",
+                model: "QLED Q70",
+                serial: "SAM-TV-2026-001",
+                purchaseDate: "2025-11-15",
+                purchasePrice: 1299,
+                currentValue: 1050,
+                condition: "Excellent",
+                warrantyExpiry: "2027-11-15",
+                store: "Best Buy",
+                notes: "Main living room television"
+              },
+              {
+                id: "demo-item-2",
+                name: "Sofa",
+                room: "Living Room",
+                category: "Furniture",
+                brand: "IKEA",
+                model: "KIVIK",
+                serial: "",
+                purchaseDate: "2024-08-20",
+                purchasePrice: 899,
+                currentValue: 600,
+                condition: "Good",
+                warrantyExpiry: "",
+                store: "IKEA",
+                notes: "3-seat fabric sofa"
+              },
+              {
+                id: "demo-item-3",
+                name: "Laptop",
+                room: "Office",
+                category: "Electronics",
+                brand: "Dell",
+                model: "Inspiron 15",
+                serial: "DELL-INS-15001",
+                purchaseDate: "2026-02-10",
+                purchasePrice: 1099,
+                currentValue: 950,
+                condition: "Excellent",
+                warrantyExpiry: "2027-02-10",
+                store: "Dell",
+                notes: "Primary work laptop"
+              },
+              {
+                id: "demo-item-4",
+                name: "Refrigerator",
+                room: "Kitchen",
+                category: "Appliances",
+                brand: "LG",
+                model: "SmartCool 500",
+                serial: "LG-REF-50021",
+                purchaseDate: "2025-05-04",
+                purchasePrice: 1599,
+                currentValue: 1250,
+                condition: "Good",
+                warrantyExpiry: "2026-09-12",
+                store: "Home Depot",
+                notes: "Kitchen refrigerator"
+              },
+              {
+                id: "demo-item-5",
+                name: "Dining Table",
+                room: "Dining Room",
+                category: "Furniture",
+                brand: "West Elm",
+                model: "Mid-Century",
+                serial: "",
+                purchaseDate: "2023-10-18",
+                purchasePrice: 749,
+                currentValue: 450,
+                condition: "Good",
+                warrantyExpiry: "",
+                store: "West Elm",
+                notes: "Solid wood dining table"
+              },
+              {
+                id: "demo-item-6",
+                name: "Cordless Drill",
+                room: "Garage",
+                category: "Tools",
+                brand: "DeWalt",
+                model: "20V MAX",
+                serial: "DW-20V-8831",
+                purchaseDate: "2026-01-22",
+                purchasePrice: 179,
+                currentValue: 140,
+                condition: "Excellent",
+                warrantyExpiry: "2027-01-22",
+                store: "Lowe's",
+                notes: "Home maintenance tool"
+              },
+              {
+                id: "demo-item-7",
+                name: "Coffee Maker",
+                room: "Kitchen",
+                category: "Kitchen",
+                brand: "Breville",
+                model: "Barista Express",
+                serial: "BRE-EXP-7721",
+                purchaseDate: "2024-12-05",
+                purchasePrice: 699,
+                currentValue: 480,
+                condition: "Good",
+                warrantyExpiry: "2025-12-05",
+                store: "Williams Sonoma",
+                notes: "Coffee machine"
+              },
+              {
+                id: "demo-item-8",
+                name: "Bedroom Dresser",
+                room: "Bedroom",
+                category: "Furniture",
+                brand: "Ashley",
+                model: "6-Drawer Dresser",
+                serial: "",
+                purchaseDate: "2025-03-14",
+                purchasePrice: 549,
+                currentValue: 400,
+                condition: "Good",
+                warrantyExpiry: "",
+                store: "Ashley",
+                notes: "Master bedroom dresser"
+              }
+            ];
+
+            this.warranties = [
+              {
+                id: "demo-warranty-1",
+                itemId: "demo-item-1",
+                provider: "Samsung",
+                startDate: "2025-11-15",
+                expiryDate: "2027-11-15"
+              },
+              {
+                id: "demo-warranty-2",
+                itemId: "demo-item-3",
+                provider: "Dell",
+                startDate: "2026-02-10",
+                expiryDate: "2027-02-10"
+              },
+              {
+                id: "demo-warranty-3",
+                itemId: "demo-item-4",
+                provider: "LG",
+                startDate: "2025-05-04",
+                expiryDate: "2026-09-12"
+              },
+              {
+                id: "demo-warranty-4",
+                itemId: "demo-item-6",
+                provider: "DeWalt",
+                startDate: "2026-01-22",
+                expiryDate: "2027-01-22"
+              },
+              {
+                id: "demo-warranty-5",
+                itemId: "demo-item-7",
+                provider: "Breville",
+                startDate: "2024-12-05",
+                expiryDate: "2025-12-05"
+              }
+            ];
+
+            this.saveData();
+          }
+
+          localStorage.setItem("homeInventoryDemoLoaded", "true");
+        }
+
+        loadData() {
+          const savedItems = localStorage.getItem("inventoryItems");
+          const savedWarranties = localStorage.getItem("inventoryWarranties");
+          const savedCategories = localStorage.getItem("inventoryCategories");
+          this.items = savedItems ? JSON.parse(savedItems) : [];
+          this.warranties = savedWarranties ? JSON.parse(savedWarranties) : [];
+          this.categories = savedCategories ? JSON.parse(savedCategories) : [];
+        }
+
+        saveData() {
+          localStorage.setItem("inventoryItems", JSON.stringify(this.items));
+          localStorage.setItem("inventoryWarranties", JSON.stringify(this.warranties));
+          localStorage.setItem("inventoryCategories", JSON.stringify(this.categories));
+        }
+
+        addCategory(category) {
+          const exists = this.categories.some((c) => c.name.toLowerCase() === category.name.toLowerCase());
+          if (!exists) {
+            this.categories.push(category);
+            this.saveData();
+            return true;
+          }
+          return false;
+        }
+
+        updateCategory(oldName, newCategory) {
+          const index = this.categories.findIndex((c) => c.name === oldName);
+          if (index !== -1) {
+            this.categories[index] = newCategory;
+            this.saveData();
+          }
+        }
+
+        deleteCategory(name) {
+          this.categories = this.categories.filter((c) => c.name !== name);
+          this.saveData();
+        }
+
+        getCategoryIcon(categoryName) {
+          const category = this.categories.find((c) => c.name === categoryName);
+          return category ? category.icon : "📦";
+        }
+
+        addItem(item) {
+          item.id = Date.now().toString();
+          item.purchasePrice = parseFloat(item.purchasePrice) || 0;
+          item.currentValue = parseFloat(item.currentValue) || 0;
+          this.items.push(item);
+          this.saveData();
+          return item;
+        }
+
+        updateItem(id, updates) {
+          const index = this.items.findIndex((item) => item.id === id);
+          if (index !== -1) {
+            updates.purchasePrice = parseFloat(updates.purchasePrice) || 0;
+            updates.currentValue = parseFloat(updates.currentValue) || 0;
+            this.items[index] = { ...this.items[index], ...updates };
+            this.saveData();
+          }
+        }
+
+        deleteItem(id) {
+          this.items = this.items.filter((item) => item.id !== id);
+          this.warranties = this.warranties.filter((w) => w.itemId !== id);
+          this.saveData();
+        }
+
+        addWarranty(warranty) {
+          warranty.id = Date.now().toString();
+          this.warranties.push(warranty);
+          this.saveData();
+          return warranty;
+        }
+
+        updateWarranty(id, updates) {
+          const index = this.warranties.findIndex((w) => w.id === id);
+          if (index !== -1) {
+            this.warranties[index] = { ...this.warranties[index], ...updates };
+            this.saveData();
+          }
+        }
+
+        deleteWarranty(id) {
+          this.warranties = this.warranties.filter((w) => w.id !== id);
+          this.saveData();
+        }
+
+        getMetrics() {
+          const totalItems = this.items.length;
+          const totalPurchaseValue = this.items.reduce((sum, item) => sum + (item.purchasePrice || 0), 0);
+          const currentValue = this.items.reduce((sum, item) => sum + (item.currentValue || 0), 0);
+          const valueChange = currentValue - totalPurchaseValue;
+          const valueChangePercent = totalPurchaseValue > 0 ? (valueChange / totalPurchaseValue) * 100 : 0;
+
+          const activeWarranties = this.warranties.filter((w) => new Date(w.expiryDate) > new Date());
+          const expiringWarranties = activeWarranties.filter((w) => {
+            const daysUntilExpiry = (new Date(w.expiryDate) - new Date()) / (1000 * 60 * 60 * 24);
+            return daysUntilExpiry <= 30;
+          });
+
+          return {
+            totalItems,
+            totalPurchaseValue,
+            currentValue,
+            valueChange,
+            valueChangePercent,
+            itemsUnderWarranty: activeWarranties.length,
+            expiringWarranties: expiringWarranties.length,
+          };
+        }
+
+        getItemsByRoom() {
+          const roomData = {};
+          this.rooms.forEach((room) => {
+            roomData[room] = this.items.filter((item) => item.room === room).length;
+          });
+          return roomData;
+        }
+
+        getItemsByCategory() {
+          const categoryData = {};
+          this.categories.forEach((category) => {
+            categoryData[category.name] = this.items.filter((item) => item.category === category.name).length;
+          });
+          return categoryData;
+        }
+
+        getWarrantyStatus() {
+          const now = new Date();
+          const active = this.warranties.filter((w) => new Date(w.expiryDate) > now).length;
+          const expired = this.warranties.filter((w) => new Date(w.expiryDate) <= now).length;
+          return { active, expired };
+        }
+
+        getValueableItems(limit = 10) {
+          return [...this.items].sort((a, b) => (b.currentValue || 0) - (a.currentValue || 0)).slice(0, limit);
+        }
+
+        getPurchaseTrend() {
+          const trend = {};
+          this.items.forEach((item) => {
+            const date = new Date(item.purchaseDate);
+            const month = date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+            if (!trend[month]) trend[month] = 0;
+            trend[month] += item.purchasePrice || 0;
+          });
+          return trend;
+        }
+
+        exportCSV() {
+          let csv = "Item Name,Room,Category,Brand,Model,Serial Number,Purchase Date,Purchase Price,Current Value,Condition,Warranty Expiry,Store,Notes\n";
+          this.items.forEach((item) => {
+            const row = [
+              item.name,
+              item.room,
+              item.category,
+              item.brand || "",
+              item.model || "",
+              item.serial || "",
+              item.purchaseDate,
+              item.purchasePrice,
+              item.currentValue,
+              item.condition || "",
+              item.warrantyExpiry || "",
+              item.store || "",
+              item.notes || "",
+            ]
+              .map((field) => `"${(field || "").toString().replace(/"/g, '""')}"`)
+              .join(",");
+            csv += row + "\n";
+          });
+          return csv;
+        }
+
+        backup() {
+          return JSON.stringify(
+            {
+              items: this.items,
+              warranties: this.warranties,
+              categories: this.categories,
+              timestamp: new Date().toISOString(),
+            },
+            null,
+            2,
+          );
+        }
+
+        restore(jsonString) {
+          try {
+            const backup = JSON.parse(jsonString);
+            this.items = backup.items || [];
+            this.warranties = backup.warranties || [];
+            this.categories = backup.categories || this.defaultCategories;
+            this.saveData();
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+      }
+
+      // HELPER FUNCTIONS
+      let editingCategoryName = null;
+
+      function selectIcon(icon, event) {
+        event.preventDefault();
+        document.querySelectorAll(".icon-option").forEach((btn) => btn.classList.remove("selected"));
+        event.target.classList.add("selected");
+        document.getElementById("selectedIcon").value = icon;
+      }
+
+      function editCategory(categoryName) {
+        const category = tracker.categories.find((c) => c.name === categoryName);
+        if (category) {
+          editingCategoryName = categoryName;
+          document.getElementById("categoryModalTitle").textContent = "Edit Category";
+          document.getElementById("categoryName").value = category.name;
+          document.getElementById("selectedIcon").value = category.icon;
+          UIController.renderIconSelector(category.icon);
+          document.getElementById("categoryModal").classList.add("active");
+        }
+      }
+
+      function deleteCategory(categoryName) {
+        const itemsUsingCategory = tracker.items.filter((item) => item.category === categoryName).length;
+        if (itemsUsingCategory > 0) {
+          UIController.showToast(`Cannot delete category with ${itemsUsingCategory} item(s)`, "error");
+          return;
+        }
+        if (confirm(`Delete category "${categoryName}"?`)) {
+          tracker.deleteCategory(categoryName);
+          UIController.showToast("Category deleted", "success");
+          UIController.populateSelects();
+          UIController.renderCategoriesTable();
+        }
+      }
+
+      // INITIALIZE
+      const tracker = new HomeInventoryTracker();
+      let editingItemId = null;
+      let editingWarrantyId = null;
+
+      // UI CONTROLLER
+      class UIController {
+        static showToast(message, type = "success") {
+          const toast = document.createElement("div");
+          toast.className = `toast ${type}`;
+          toast.textContent = message;
+          document.body.appendChild(toast);
+          setTimeout(() => toast.remove(), 3000);
+        }
+
+        static formatCurrency(value) {
+          return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(value);
+        }
+
+        static formatDate(dateString) {
+          const date = new Date(dateString);
+          return date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+        }
+
+        static calculateDaysRemaining(expiryDate) {
+          const expiry = new Date(expiryDate);
+          const now = new Date();
+          const days = Math.ceil((expiry - now) / (1000 * 60 * 60 * 24));
+          return days;
+        }
+
+        static getWarrantyStatus(daysRemaining) {
+          if (daysRemaining < 0) return "Expired";
+          if (daysRemaining <= 30) return "Expiring Soon";
+          return "Active";
+        }
+
+        static populateSelects() {
+          const roomSelects = document.querySelectorAll("#itemRoom");
+          roomSelects.forEach((select) => {
+            select.innerHTML = tracker.rooms.map((room) => `<option value="${room}">${room}</option>`).join("");
+          });
+
+          const categorySelects = document.querySelectorAll("#itemCategory");
+          categorySelects.forEach((select) => {
+            select.innerHTML = tracker.categories.map((cat) => `<option value="${cat.name}">${cat.icon} ${cat.name}</option>`).join("");
+          });
+
+          const warrantyItemSelect = document.getElementById("warrantyItem");
+          warrantyItemSelect.innerHTML = tracker.items.map((item) => `<option value="${item.id}">${item.name}</option>`).join("");
+        }
+
+        static renderDashboard() {
+          const metrics = tracker.getMetrics();
+          const html = `
+                    <div class="metric-card">
+                        <div class="metric-label">Total Items</div>
+                        <div class="metric-value">${metrics.totalItems}</div>
+                        <div class="metric-subtext">items in inventory</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Original Purchase Value</div>
+                        <div class="metric-value">${UIController.formatCurrency(metrics.totalPurchaseValue)}</div>
+                        <div class="metric-subtext">at purchase</div>
+                    </div>
+                    <div class="metric-card ${metrics.valueChange < 0 ? "danger" : "success"}">
+                        <div class="metric-label">Current Estimated Value</div>
+                        <div class="metric-value">${UIController.formatCurrency(metrics.currentValue)}</div>
+                        <div class="metric-subtext">${UIController.formatCurrency(Math.abs(metrics.valueChange))} ${metrics.valueChange < 0 ? "depreciation" : "appreciation"} (${Math.abs(metrics.valueChangePercent).toFixed(1)}%)</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Active Warranties</div>
+                        <div class="metric-value">${metrics.itemsUnderWarranty}</div>
+                        <div class="metric-subtext">coverage active</div>
+                    </div>
+                    <div class="metric-card ${metrics.expiringWarranties > 0 ? "warning" : ""}">
+                        <div class="metric-label">Expiring Soon</div>
+                        <div class="metric-value">${metrics.expiringWarranties}</div>
+                        <div class="metric-subtext">within 30 days</div>
+                    </div>
+                `;
+          document.getElementById("dashboardMetrics").innerHTML = html;
+        }
+
+        static renderDonutChart(containerId, entries, centerLabel) {
+          const container = document.getElementById(containerId);
+          if (!container) return;
+
+          const validEntries = entries.filter((entry) => entry.value > 0);
+          const total = validEntries.reduce((sum, entry) => sum + entry.value, 0);
+
+          if (total === 0) {
+            container.innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const colors = [
+            "#8b2626", "#d4876a", "#7a9b7f", "#6f7fa8", "#b18a5a",
+            "#8f6b8f", "#5f8f8f", "#c56b8a", "#7f8c62", "#a66a4c",
+            "#6d7896", "#9b7b62"
+          ];
+          let current = 0;
+          const segments = validEntries.map((entry, index) => {
+            const start = (current / total) * 360;
+            current += entry.value;
+            const end = (current / total) * 360;
+            return `${colors[index % colors.length]} ${start}deg ${end}deg`;
+          });
+
+          const legend = validEntries.map((entry, index) => `
+            <div class="donut-legend-item">
+              <span class="donut-dot" style="background:${colors[index % colors.length]}"></span>
+              <span class="donut-legend-name" title="${entry.name}">${entry.name}</span>
+              <span class="donut-legend-value">${entry.value}</span>
+            </div>
+          `).join("");
+
+          container.innerHTML = `
+            <div class="donut-content">
+              <div class="donut-wrap">
+                <div class="donut" style="background: conic-gradient(${segments.join(", ")});"></div>
+                <div class="donut-center">
+                  <div class="donut-total">${total}</div>
+                  <div class="donut-label">${centerLabel}</div>
+                </div>
+              </div>
+              <div class="donut-legend">${legend}</div>
+            </div>
+          `;
+        }
+
+        static renderDashboardDonuts() {
+          const categoryData = tracker.getItemsByCategory();
+          this.renderDonutChart(
+            "dashboardCategoryDonut",
+            Object.entries(categoryData).map(([name, value]) => ({ name, value })),
+            "Items"
+          );
+
+          const warrantyStatus = tracker.getWarrantyStatus();
+          this.renderDonutChart(
+            "dashboardWarrantyDonut",
+            [
+              { name: "Active", value: warrantyStatus.active },
+              { name: "Expired", value: warrantyStatus.expired }
+            ],
+            "Warranties"
+          );
+        }
+
+        static renderReportDonuts() {
+          const categoryData = tracker.getItemsByCategory();
+          this.renderDonutChart(
+            "reportCategoryDonut",
+            Object.entries(categoryData).map(([name, value]) => ({ name, value })),
+            "Items"
+          );
+
+          const warrantyStatus = tracker.getWarrantyStatus();
+          this.renderDonutChart(
+            "reportWarrantyDonut",
+            [
+              { name: "Active", value: warrantyStatus.active },
+              { name: "Expired", value: warrantyStatus.expired }
+            ],
+            "Warranties"
+          );
+        }
+
+        static renderRoomChart() {
+          const roomData = tracker.getItemsByRoom();
+          const rooms = Object.keys(roomData).filter((room) => roomData[room] > 0);
+          const counts = rooms.map((room) => roomData[room]);
+
+          if (rooms.length === 0) {
+            document.getElementById("roomChart").innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const maxCount = Math.max(...counts);
+          const chartHTML = rooms
+            .map((room, i) => {
+              const percentage = (counts[i] / maxCount) * 100;
+              return `
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600;">${room}</span>
+                                <span style="color: var(--primary); font-weight: 700; font-size: 16px;">${counts[i]}</span>
+                            </div>
+                            <div style="width: 100%; height: 28px; background: rgba(139, 38, 38, 0.08); border-radius: 6px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--primary), var(--primary-light)); transition: width 0.4s ease;"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("roomChart").innerHTML = chartHTML;
+        }
+
+        static renderCategoryChart() {
+          const categoryData = tracker.getItemsByCategory();
+          const categories = Object.keys(categoryData).filter((cat) => categoryData[cat] > 0);
+          const counts = categories.map((cat) => categoryData[cat]);
+
+          if (categories.length === 0) {
+            document.getElementById("categoryChart").innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const maxCount = Math.max(...counts);
+          const chartHTML = categories
+            .map((cat, i) => {
+              const percentage = (counts[i] / maxCount) * 100;
+              return `
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600;">${cat}</span>
+                                <span style="color: var(--accent); font-weight: 700; font-size: 16px;">${counts[i]}</span>
+                            </div>
+                            <div style="width: 100%; height: 28px; background: rgba(212, 135, 106, 0.1); border-radius: 6px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--accent), var(--accent-light)); transition: width 0.4s ease;"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("categoryChart").innerHTML = chartHTML;
+        }
+
+        static renderWarrantyChart() {
+          const status = tracker.getWarrantyStatus();
+          const total = status.active + status.expired;
+          if (total === 0) {
+            document.getElementById("warrantyChart").innerHTML = '<div class="empty-state"><div class="empty-text">No warranty data</div></div>';
+            return;
+          }
+
+          const activePercent = (status.active / total) * 100;
+          const expiredPercent = (status.expired / total) * 100;
+          const chartHTML = `
+                    <div style="margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600;">Active</span>
+                            <span style="color: var(--success); font-weight: 700; font-size: 16px;">${status.active}</span>
+                        </div>
+                        <div style="width: 100%; height: 28px; background: rgba(122, 155, 127, 0.1); border-radius: 6px; overflow: hidden;">
+                            <div style="width: ${activePercent}%; height: 100%; background: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="font-weight: 600;">Expired</span>
+                            <span style="color: var(--danger); font-weight: 700; font-size: 16px;">${status.expired}</span>
+                        </div>
+                        <div style="width: 100%; height: 28px; background: rgba(181, 107, 95, 0.1); border-radius: 6px; overflow: hidden;">
+                            <div style="width: ${expiredPercent}%; height: 100%; background: var(--danger);"></div>
+                        </div>
+                    </div>
+                `;
+          document.getElementById("warrantyChart").innerHTML = chartHTML;
+        }
+
+        static renderInventoryTable(items = tracker.items) {
+          const tbody = document.getElementById("inventoryBody");
+
+          if (items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">No items found</div><div class="empty-subtext">Start by adding your first item</div></div></td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = items
+            .map((item) => {
+              const warranty = tracker.warranties.find((w) => w.itemId === item.id);
+              const warrantyStatus = warranty ? UIController.getWarrantyStatus(UIController.calculateDaysRemaining(warranty.expiryDate)) : "N/A";
+              const badgeClass = warrantyStatus === "Active" ? "badge-success" : warrantyStatus === "Expiring Soon" ? "badge-warning" : "badge-danger";
+              return `
+                        <tr>
+                            <td>
+                                ${item.photo ? `<img src="${item.photo}" class="img-thumbnail" onclick="openImageModal('${item.photo}')">` : '<div style="width: 50px; height: 50px; background: var(--border-light); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 20px;">📷</div>'}
+                            </td>
+                            <td><strong>${item.name}</strong></td>
+                            <td>${item.room}</td>
+                            <td>${item.category}</td>
+                            <td>${UIController.formatCurrency(item.purchasePrice)}</td>
+                            <td>${UIController.formatCurrency(item.currentValue)}</td>
+                            <td><span class="badge ${badgeClass}">${warrantyStatus}</span></td>
+                            <td>
+                                <button class="action-btn btn-edit" onclick="editItem('${item.id}')">Edit</button>
+                                <button class="action-btn btn-delete" onclick="deleteItem('${item.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+            })
+            .join("");
+        }
+
+        static renderWarrantyTable(warranties = tracker.warranties) {
+          const tbody = document.getElementById("warrantyBody");
+
+          if (warranties.length === 0) {
+            tbody.innerHTML =
+              '<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">🛡️</div><div class="empty-text">No warranties tracked</div><div class="empty-subtext">Add warranties to track coverage</div></div></td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = warranties
+            .map((warranty) => {
+              const item = tracker.items.find((i) => i.id === warranty.itemId);
+              const daysRemaining = UIController.calculateDaysRemaining(warranty.expiryDate);
+              const status = UIController.getWarrantyStatus(daysRemaining);
+              const badgeClass = status === "Active" ? "badge-success" : status === "Expiring Soon" ? "badge-warning" : "badge-danger";
+
+              return `
+                        <tr>
+                            <td><strong>${item ? item.name : "Unknown"}</strong></td>
+                            <td>${warranty.provider || "—"}</td>
+                            <td>${warranty.startDate ? UIController.formatDate(warranty.startDate) : "—"}</td>
+                            <td>${UIController.formatDate(warranty.expiryDate)}</td>
+                            <td><span class="badge ${badgeClass}">${status}</span></td>
+                            <td><strong style="color: var(--primary);">${daysRemaining}</strong> days</td>
+                            <td>
+                                <button class="action-btn btn-edit" onclick="editWarranty('${warranty.id}')">Edit</button>
+                                <button class="action-btn btn-delete" onclick="deleteWarranty('${warranty.id}')">Delete</button>
+                            </td>
+                        </tr>
+                    `;
+            })
+            .join("");
+        }
+
+        static renderReports() {
+          const metrics = tracker.getMetrics();
+          const html = `
+                    <div class="metric-card">
+                        <div class="metric-label">Total Items Tracked</div>
+                        <div class="metric-value">${metrics.totalItems}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Total Purchase Value</div>
+                        <div class="metric-value">${UIController.formatCurrency(metrics.totalPurchaseValue)}</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Current Total Value</div>
+                        <div class="metric-value">${UIController.formatCurrency(metrics.currentValue)}</div>
+                    </div>
+                    <div class="metric-card ${metrics.valueChange < 0 ? "danger" : "success"}">
+                        <div class="metric-label">Value ${metrics.valueChange < 0 ? "Depreciation" : "Appreciation"}</div>
+                        <div class="metric-value">${UIController.formatCurrency(Math.abs(metrics.valueChange))}</div>
+                        <div class="metric-subtext">${Math.abs(metrics.valueChangePercent).toFixed(1)}% ${metrics.valueChange < 0 ? "loss" : "gain"}</div>
+                    </div>
+                `;
+          document.getElementById("reportMetrics").innerHTML = html;
+
+          UIController.renderReportDonuts();
+          UIController.renderReportRoomChart();
+          UIController.renderReportCategoryChart();
+          UIController.renderValuableItemsChart();
+          UIController.renderTrendChart();
+        }
+
+        static renderReportRoomChart() {
+          const roomData = tracker.getItemsByRoom();
+          const rooms = Object.keys(roomData).filter((room) => roomData[room] > 0);
+          const counts = rooms.map((room) => roomData[room]);
+
+          if (rooms.length === 0) {
+            document.getElementById("reportRoomChart").innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const maxCount = Math.max(...counts);
+          const chartHTML = rooms
+            .map((room, i) => {
+              const percentage = (counts[i] / maxCount) * 100;
+              return `
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600;">${room}</span>
+                                <span style="color: var(--primary); font-weight: 700; font-size: 16px;">${counts[i]}</span>
+                            </div>
+                            <div style="width: 100%; height: 28px; background: rgba(139, 38, 38, 0.08); border-radius: 6px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--primary), var(--primary-light));"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("reportRoomChart").innerHTML = chartHTML;
+        }
+
+        static renderReportCategoryChart() {
+          const categoryData = tracker.getItemsByCategory();
+          const categories = Object.keys(categoryData).filter((cat) => categoryData[cat] > 0);
+          const counts = categories.map((cat) => categoryData[cat]);
+
+          if (categories.length === 0) {
+            document.getElementById("reportCategoryChart").innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const maxCount = Math.max(...counts);
+          const chartHTML = categories
+            .map((cat, i) => {
+              const percentage = (counts[i] / maxCount) * 100;
+              return `
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600;">${cat}</span>
+                                <span style="color: var(--accent); font-weight: 700; font-size: 16px;">${counts[i]}</span>
+                            </div>
+                            <div style="width: 100%; height: 28px; background: rgba(212, 135, 106, 0.1); border-radius: 6px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--accent), var(--accent-light));"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("reportCategoryChart").innerHTML = chartHTML;
+        }
+
+        static renderValuableItemsChart() {
+          const valuableItems = tracker.getValueableItems(10);
+
+          if (valuableItems.length === 0) {
+            document.getElementById("valuableItemsChart").innerHTML = '<div class="empty-state"><div class="empty-text">No items</div></div>';
+            return;
+          }
+
+          const maxValue = Math.max(...valuableItems.map((i) => i.currentValue || 0));
+          const chartHTML = valuableItems
+            .map((item, i) => {
+              const percentage = (item.currentValue / maxValue) * 100;
+              return `
+                        <div style="margin-bottom: 16px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                <span style="font-weight: 600; font-size: 13px;">${i + 1}. ${item.name}</span>
+                                <span style="color: var(--primary); font-weight: 700;">${UIController.formatCurrency(item.currentValue)}</span>
+                            </div>
+                            <div style="width: 100%; height: 24px; background: rgba(139, 38, 38, 0.08); border-radius: 4px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--primary), var(--primary-light));"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("valuableItemsChart").innerHTML = chartHTML;
+        }
+
+        static renderTrendChart() {
+          const trend = tracker.getPurchaseTrend();
+          const months = Object.keys(trend).sort();
+
+          if (months.length === 0) {
+            document.getElementById("trendChart").innerHTML = '<div class="empty-state"><div class="empty-text">No data</div></div>';
+            return;
+          }
+
+          const maxValue = Math.max(...months.map((m) => trend[m]));
+          const chartHTML = months
+            .map((month) => {
+              const percentage = (trend[month] / maxValue) * 100;
+              const [year, monthNum] = month.split("-");
+              const monthName = new Date(year, monthNum - 1).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+              return `
+                        <div style="margin-bottom: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="font-weight: 600;">${monthName}</span>
+                                <span style="color: var(--accent); font-weight: 700; font-size: 16px;">${UIController.formatCurrency(trend[month])}</span>
+                            </div>
+                            <div style="width: 100%; height: 28px; background: rgba(212, 135, 106, 0.1); border-radius: 6px; overflow: hidden;">
+                                <div style="width: ${percentage}%; height: 100%; background: linear-gradient(to right, var(--accent), var(--accent-light));"></div>
+                            </div>
+                        </div>
+                    `;
+            })
+            .join("");
+          document.getElementById("trendChart").innerHTML = chartHTML;
+        }
+
+        static renderCategoriesTable() {
+          const tbody = document.getElementById("categoriesBody");
+          if (!tbody) return;
+
+          tbody.innerHTML = tracker.categories
+            .map((cat) => {
+              const itemCount = tracker.items.filter((item) => item.category === cat.name).length;
+              return `
+                        <tr>
+                            <td style="text-align: center; font-size: 24px;">${cat.icon}</td>
+                            <td>${cat.name}</td>
+                            <td><strong>${itemCount}</strong> item${itemCount !== 1 ? "s" : ""}</td>
+                            <td>
+                                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;" onclick="editCategory('${cat.name.replace(/'/g, "\\'")}')" title="Edit">✏️</button>
+                                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; color: var(--danger); border-color: var(--danger);" onclick="deleteCategory('${cat.name.replace(/'/g, "\\'")}')" title="Delete">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+            })
+            .join("");
+        }
+
+        static renderIconSelector(selectedIcon = null) {
+          const iconList = [
+            "💼",
+            "📊",
+            "✈️",
+            "🛒",
+            "🍔",
+            "🏨",
+            "📱",
+            "⚡",
+            "🚗",
+            "📚",
+            "💊",
+            "🎁",
+            "🛠️",
+            "📦",
+            "💰",
+            "📧",
+            "🎯",
+            "📞",
+            "🏪",
+            "🎓",
+            "💻",
+            "🏠",
+            "🌍",
+            "🚀",
+            "🎨",
+            "🎬",
+            "💎",
+            "🍕",
+            "☕",
+            "🥗",
+            "💸",
+            "💵",
+            "💴",
+            "🎭",
+            "🏋️",
+            "📊",
+            "📈",
+            "📉",
+            "⚽",
+            "🎪",
+            "🏖️",
+            "❄️",
+            "🔧",
+            "🧹",
+            "🧪",
+            "📷",
+            "🛍️",
+            "💅",
+            "🧘",
+            "📖",
+            "🖥️",
+            "📡",
+            "🔌",
+            "💡",
+            "🧴",
+            "🧼",
+            "🧽",
+            "🧶",
+            "🌻",
+            "🌷",
+            "🧣",
+            "👔",
+            "👗",
+            "👠",
+            "💍",
+            "👜",
+            "🎮",
+            "🃏",
+            "🍽️",
+            "🎤",
+            "🎧",
+            "📻",
+            "📺",
+            "📹",
+            "🎥",
+            "📸",
+            "🖨️",
+            "⌨️",
+            "🖱️",
+            "💾",
+            "💿",
+            "📀",
+            "🧮",
+            "🧬",
+            "🧭",
+            "⏰",
+            "⏱️",
+            "⏲️",
+            "🕰️",
+            "⌚",
+            "🔋",
+            "🏮",
+            "📔",
+            "📕",
+            "📗",
+            "📘",
+            "🤼",
+            "🤸",
+            "⛹️",
+            "🤺",
+            "🏇",
+            "🏌️",
+            "🏄",
+            "🏊",
+            "🤽",
+            "🏐",
+            "🏈",
+            "🏉",
+            "🎾",
+            "🥏",
+            "🎳",
+            "🏏",
+            "🏑",
+            "🏒",
+            "🥊",
+            "📙",
+            "📓",
+            "📒",
+            "📑",
+            "🧾",
+            "📜",
+            "📃",
+            "📄",
+            "📰",
+            "🗞️",
+            "🧷",
+            "🧵",
+            "🪡",
+            "🪢",
+            "📌",
+            "📍",
+            "✂️",
+            "🖊️",
+            "🖋️",
+            "✒️",
+            "🖌️",
+            "🖍️",
+            "📝",
+            "✏️",
+            "🔍",
+            "🔎",
+            "🔏",
+            "🔐",
+            "🔒",
+            "🔓",
+            "🍎",
+            "🍊",
+            "🍋",
+            "🍌",
+            "🍉",
+            "🍇",
+            "🍓",
+            "🍒",
+            "🍑",
+            "🥭",
+            "🍍",
+            "🥥",
+            "🥝",
+            "🍅",
+            "🍆",
+            "🌶️",
+            "🌽",
+            "🥔",
+            "🍠",
+            "🥐",
+            "🥯",
+            "🍞",
+            "🥖",
+            "🍪",
+            "🍩",
+            "🥨",
+            "🧀",
+            "🍳",
+            "🍗",
+            "🍖",
+            "🌭",
+            "🍔",
+            "🍟",
+            "🍝",
+            "🍜",
+            "🍲",
+            "🥣",
+            "🍱",
+            "🥘",
+            "🍛",
+            "🍣",
+            "🍤",
+            "🥟",
+            "🦐",
+            "🍙",
+            "🍚",
+            "🍘",
+            "🥠",
+            "🥮",
+            "🍢",
+            "🍡",
+            "🍧",
+            "🍨",
+            "🍦",
+            "🍰",
+            "🎂",
+            "🧁",
+            "🍮",
+            "🍭",
+            "🍬",
+            "🍫",
+            "🍿",
+            "🍩",
+            "🍪",
+            "🌰",
+            "🥜",
+            "🍯",
+            "🧈",
+            "🍳",
+            "🧂",
+            "🥛",
+            "☀️",
+            "🌤️",
+            "⛅",
+            "🌥️",
+            "☁️",
+            "🌦️",
+            "🌧️",
+            "⛈️",
+            "🌩️",
+            "🌨️",
+            "❄️",
+            "☃️",
+            "⛄",
+            "🌬️",
+            "💨",
+            "💧",
+            "💦",
+            "☔",
+            "🍏",
+            "🍎",
+          ];
+          const selector = document.getElementById("iconSelector");
+          if (!selector) return;
+
+          selector.innerHTML = iconList
+            .map(
+              (icon) => `
+                    <button type="button" class="icon-option ${selectedIcon === icon ? "selected" : ""}" data-icon="${icon}" onclick="selectIcon('${icon}', event)">
+                        ${icon}
+                    </button>
+                `,
+            )
+            .join("");
+        }
+      }
+
+      // EVENT HANDLERS
+      function openTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach((tab) => tab.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach((item) => item.classList.remove("active"));
+        document.getElementById(tabName).classList.add("active");
+        event.target.closest(".nav-item").classList.add("active");
+
+        const titles = {
+          dashboard: "Dashboard",
+          inventory: "Inventory",
+          warranty: "Warranty Tracker",
+          reports: "Reports",
+          categories: "Manage Categories",
+        };
+        document.getElementById("pageTitle").textContent = titles[tabName];
+
+        if (tabName === "dashboard") {
+          UIController.renderDashboard();
+          UIController.renderDashboardDonuts();
+        UIController.renderRoomChart();
+          UIController.renderCategoryChart();
+          UIController.renderWarrantyChart();
+        } else if (tabName === "inventory") {
+          UIController.renderInventoryTable();
+        } else if (tabName === "warranty") {
+          UIController.renderWarrantyTable();
+        } else if (tabName === "reports") {
+          UIController.renderReports();
+        } else if (tabName === "categories") {
+          UIController.renderCategoriesTable();
+        }
+      }
+
+      function openItemModal() {
+        editingItemId = null;
+        document.getElementById("modalTitle").textContent = "Add New Item";
+        document.getElementById("itemForm").reset();
+        document.getElementById("itemModal").classList.add("active");
+      }
+
+      function closeItemModal() {
+        document.getElementById("itemModal").classList.remove("active");
+        editingItemId = null;
+      }
+
+      function editItem(id) {
+        const item = tracker.items.find((i) => i.id === id);
+        if (!item) return;
+
+        editingItemId = id;
+        document.getElementById("modalTitle").textContent = "Edit Item";
+        document.getElementById("itemName").value = item.name;
+        document.getElementById("itemRoom").value = item.room;
+        document.getElementById("itemCategory").value = item.category;
+        document.getElementById("itemBrand").value = item.brand || "";
+        document.getElementById("itemModel").value = item.model || "";
+        document.getElementById("itemSerial").value = item.serial || "";
+        document.getElementById("itemPurchaseDate").value = item.purchaseDate;
+        document.getElementById("itemPurchasePrice").value = item.purchasePrice;
+        document.getElementById("itemCurrentValue").value = item.currentValue;
+        document.getElementById("itemCondition").value = item.condition || "Good";
+        document.getElementById("itemStore").value = item.store || "";
+        document.getElementById("itemNotes").value = item.notes || "";
+
+        document.getElementById("itemModal").classList.add("active");
+      }
+
+      function deleteItem(id) {
+        if (confirm("Delete this item? This cannot be undone.")) {
+          tracker.deleteItem(id);
+          UIController.showToast("Item deleted", "success");
+          UIController.renderInventoryTable();
+          UIController.renderDashboard();
+          UIController.renderDashboardDonuts();
+        UIController.renderRoomChart();
+          UIController.renderCategoryChart();
+          UIController.renderCategoriesTable();
+          UIController.populateSelects();
+        }
+      }
+
+      function openWarrantyModal() {
+        editingWarrantyId = null;
+        document.getElementById("warrantyForm").reset();
+        document.getElementById("warrantyModal").classList.add("active");
+      }
+
+      function closeWarrantyModal() {
+        document.getElementById("warrantyModal").classList.remove("active");
+        editingWarrantyId = null;
+      }
+
+      function editWarranty(id) {
+        const warranty = tracker.warranties.find((w) => w.id === id);
+        if (!warranty) return;
+
+        editingWarrantyId = id;
+        document.getElementById("warrantyItem").value = warranty.itemId;
+        document.getElementById("warrantyProvider").value = warranty.provider || "";
+        document.getElementById("warrantyStartDate").value = warranty.startDate || "";
+        document.getElementById("warrantyExpiryDate").value = warranty.expiryDate;
+
+        document.getElementById("warrantyModal").classList.add("active");
+      }
+
+      function deleteWarranty(id) {
+        if (confirm("Delete this warranty?")) {
+          tracker.deleteWarranty(id);
+          UIController.showToast("Warranty deleted", "success");
+          UIController.renderWarrantyTable();
+          UIController.renderDashboard();
+          UIController.renderWarrantyChart();
+        }
+      }
+
+      function openImageModal(imageUrl) {
+        document.getElementById("modalImage").src = imageUrl;
+        document.getElementById("imageModal").classList.add("active");
+      }
+
+      function closeImageModal() {
+        document.getElementById("imageModal").classList.remove("active");
+      }
+
+      // FORM HANDLERS
+      document.getElementById("itemForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const form = this;
+        const saveButton = document.getElementById("saveItemBtn");
+
+        const name = document.getElementById("itemName").value.trim();
+        const room = document.getElementById("itemRoom").value;
+        const category = document.getElementById("itemCategory").value;
+        const purchaseDate = document.getElementById("itemPurchaseDate").value;
+        const purchasePrice = Number(document.getElementById("itemPurchasePrice").value);
+        const currentValue = Number(document.getElementById("itemCurrentValue").value);
+
+        if (!name) {
+          UIController.showToast("Please enter an item name", "error");
+          document.getElementById("itemName").focus();
+          return;
+        }
+        if (!room) {
+          UIController.showToast("Please select a room", "error");
+          document.getElementById("itemRoom").focus();
+          return;
+        }
+        if (!category) {
+          UIController.showToast("Please select a category", "error");
+          document.getElementById("itemCategory").focus();
+          return;
+        }
+        if (!purchaseDate) {
+          UIController.showToast("Please enter the purchase date", "error");
+          document.getElementById("itemPurchaseDate").focus();
+          return;
+        }
+        if (!Number.isFinite(purchasePrice) || purchasePrice < 0) {
+          UIController.showToast("Please enter a valid purchase price", "error");
+          document.getElementById("itemPurchasePrice").focus();
+          return;
+        }
+        if (!Number.isFinite(currentValue) || currentValue < 0) {
+          UIController.showToast("Please enter a valid current value", "error");
+          document.getElementById("itemCurrentValue").focus();
+          return;
+        }
+
+        const oldItemId = editingItemId;
+        const oldItem = oldItemId ? tracker.items.find(item => item.id === oldItemId) : null;
+        const photoInput = document.getElementById("itemPhoto");
+
+        const saveButtonText = saveButton.textContent;
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        const saveNow = function (photoData) {
+          try {
+            const itemData = {
+              name,
+              room,
+              category,
+              brand: document.getElementById("itemBrand").value.trim(),
+              model: document.getElementById("itemModel").value.trim(),
+              serial: document.getElementById("itemSerial").value.trim(),
+              purchaseDate,
+              purchasePrice,
+              currentValue,
+              condition: document.getElementById("itemCondition").value || "Good",
+              store: document.getElementById("itemStore").value.trim(),
+              notes: document.getElementById("itemNotes").value.trim(),
+              photo: photoData || (oldItem && oldItem.photo) || null
+            };
+
+            if (oldItemId) {
+              tracker.updateItem(oldItemId, itemData);
+              UIController.showToast("Item updated successfully", "success");
+            } else {
+              tracker.addItem(itemData);
+              UIController.showToast("Item saved successfully", "success");
+            }
+
+            closeItemModal();
+            UIController.populateSelects();
+            UIController.renderInventoryTable();
+            UIController.renderDashboard();
+            UIController.renderDashboardDonuts();
+            UIController.renderRoomChart();
+            UIController.renderCategoryChart();
+            UIController.renderCategoriesTable();
+          } catch (error) {
+            console.error("Save Item error:", error);
+            UIController.showToast("Unable to save item. Please try again.", "error");
+          } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = saveButtonText || "Save Item";
+          }
+        };
+
+        // No photo: save immediately.
+        if (!photoInput || !photoInput.files || photoInput.files.length === 0) {
+          saveNow(null);
+          return;
+        }
+
+        // Photo selected: convert it to a data URL first.
+        const file = photoInput.files[0];
+        if (file.size > 5 * 1024 * 1024) {
+          UIController.showToast("Photo is too large. Please use an image under 5 MB.", "error");
+          saveButton.disabled = false;
+          saveButton.textContent = saveButtonText || "Save Item";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          saveNow(event.target.result);
+        };
+        reader.onerror = function () {
+          UIController.showToast("Unable to read the selected photo", "error");
+          saveButton.disabled = false;
+          saveButton.textContent = saveButtonText || "Save Item";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("warrantyForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const warrantyData = {
+          itemId: document.getElementById("warrantyItem").value,
+          provider: document.getElementById("warrantyProvider").value,
+          startDate: document.getElementById("warrantyStartDate").value,
+          expiryDate: document.getElementById("warrantyExpiryDate").value,
+        };
+
+        if (editingWarrantyId) {
+          tracker.updateWarranty(editingWarrantyId, warrantyData);
+          UIController.showToast("Warranty updated", "success");
+        } else {
+          tracker.addWarranty(warrantyData);
+          UIController.showToast("Warranty added", "success");
+        }
+
+        closeWarrantyModal();
+        UIController.renderWarrantyTable();
+        UIController.renderDashboard();
+        UIController.renderWarrantyChart();
+      });
+
+      // SEARCH AND FILTER
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filtered = tracker.items.filter(
+          (item) => item.name.toLowerCase().includes(searchTerm) || (item.brand || "").toLowerCase().includes(searchTerm) || (item.model || "").toLowerCase().includes(searchTerm) || (item.store || "").toLowerCase().includes(searchTerm),
+        );
+        UIController.renderInventoryTable(filtered);
+      });
+
+      document.getElementById("warrantySearchInput").addEventListener("input", (e) => {
+        const searchTerm = e.target.value.toLowerCase();
+        const filtered = tracker.warranties.filter((warranty) => {
+          const item = tracker.items.find((i) => i.id === warranty.itemId);
+          return item && item.name.toLowerCase().includes(searchTerm);
+        });
+        UIController.renderWarrantyTable(filtered);
+      });
+
+      // EXPORT/IMPORT
+      document.getElementById("exportCSVBtn").addEventListener("click", () => {
+        const csv = tracker.exportCSV();
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `home-inventory-${new Date().toISOString().split("T")[0]}.csv`;
+        link.click();
+        UIController.showToast("CSV exported", "success");
+      });
+
+      document.getElementById("exportPDFBtn").addEventListener("click", () => {
+        document.getElementById("pdfBrandingModal").classList.add("active");
+      });
+
+      document.getElementById("backupBtn").addEventListener("click", () => {
+        const backup = tracker.backup();
+        const blob = new Blob([backup], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `home-inventory-backup-${new Date().toISOString().split("T")[0]}.json`;
+        link.click();
+        UIController.showToast("Backup created", "success");
+      });
+
+      document.getElementById("restoreBtn").addEventListener("click", () => {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".json";
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            if (tracker.restore(event.target.result)) {
+              UIController.showToast("Backup restored", "success");
+              UIController.renderDashboard();
+              UIController.renderDashboardDonuts();
+        UIController.renderRoomChart();
+              UIController.renderCategoryChart();
+              UIController.renderWarrantyChart();
+              UIController.renderInventoryTable();
+              UIController.renderWarrantyTable();
+              UIController.renderCategoriesTable();
+              UIController.populateSelects();
+            } else {
+              UIController.showToast("Failed to restore backup", "error");
+            }
+          };
+          reader.readAsText(file);
+        };
+        input.click();
+      });
+
+      // PDF EXPORT
+      function createInventoryPDF({title, brandName, includeDate, includeSummary}) {
+        const pageWidth = 595.28;
+        const pageHeight = 841.89;
+        const margin = 36;
+        const contentWidth = pageWidth - margin * 2;
+        const primary = [139, 38, 38];
+        const lightRed = [249, 242, 240];
+        const dark = [55, 55, 55];
+        const muted = [115, 105, 100];
+        const border = [224, 218, 213];
+
+        const safe = (v) => String(v ?? "-")
+          .replace(/[\u2018\u2019\u201C\u201D\u2013\u2014\u2022\u00A0]/g, ch => ({
+            "\u2018":"'", "\u2019":"'", "\u201C":'"', "\u201D":'"',
+            "\u2013":"-", "\u2014":"-", "\u2022":"-", "\u00A0":" "
+          }[ch] || " "))
+          .replace(/[^\x20-\x7E]/g, "?");
+
+        const esc = v => safe(v).replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+        const money = v => UIController.formatCurrency(v);
+        const fmtDate = v => v ? UIController.formatDate(v) : "-";
+
+        const objects = [];
+        const addObject = body => { objects.push(body); return objects.length; };
+        const catalogId = addObject("");
+        const pagesId = addObject("");
+        const fontId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+        const boldFontId = addObject("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+        const pageIds = [];
+
+        const text = (stream, x, y, value, size=9, font="F1", color=dark) => {
+          stream.push(`${color[0]/255} ${color[1]/255} ${color[2]/255} rg`);
+          stream.push("BT");
+          stream.push(`/${font} ${size} Tf`);
+          stream.push(`1 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)} Tm`);
+          stream.push(`(${esc(value)}) Tj`);
+          stream.push("ET");
+        };
+        const rect = (stream, x, y, w, h, fill) => {
+          stream.push(`${fill[0]/255} ${fill[1]/255} ${fill[2]/255} rg`);
+          stream.push(`${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`);
+        };
+        const line = (stream, x1, y1, x2, y2, color=border, width=0.6) => {
+          stream.push(`${color[0]/255} ${color[1]/255} ${color[2]/255} RG`);
+          stream.push(`${width} w`);
+          stream.push(`${x1.toFixed(2)} ${y1.toFixed(2)} m ${x2.toFixed(2)} ${y2.toFixed(2)} l S`);
+        };
+
+        let stream = [];
+        let y = pageHeight - margin;
+
+        const footer = () => {
+          line(stream, margin, 27, pageWidth-margin, 27, border, 0.5);
+          text(stream, margin, 16, "DigitalStraits • Home Inventory & Asset Tracker", 7, "F1", muted);
+          text(stream, pageWidth-margin-70, 16, `Page ${pageIds.length + 1}`, 7, "F1", muted);
+        };
+
+        const startPage = () => {
+          stream = [];
+          y = pageHeight - margin;
+          rect(stream, 0, pageHeight-72, pageWidth, 72, primary);
+          text(stream, margin, pageHeight-38, safe(title).toUpperCase(), 19, "F2", [255,255,255]);
+          if (brandName) text(stream, margin, pageHeight-55, safe(brandName), 8.5, "F1", [245,225,220]);
+          if (includeDate) text(stream, pageWidth-margin-100, pageHeight-38, new Date().toLocaleDateString(), 8, "F1", [255,240,235]);
+          y = pageHeight - 96;
+        };
+
+        const finishPage = () => {
+          footer();
+          const content = stream.join("\n");
+          const len = new TextEncoder().encode(content).length;
+          const contentId = addObject(`<< /Length ${len} >>\nstream\n${content}\nendstream`);
+          const pageId = addObject(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /Font << /F1 ${fontId} 0 R /F2 ${boldFontId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+          pageIds.push(pageId);
+        };
+
+        const need = h => {
+          if (y - h < 45) { finishPage(); startPage(); }
+        };
+
+        startPage();
+
+        // Summary
+        if (includeSummary) {
+          const m = tracker.getMetrics();
+          text(stream, margin, y, "EXECUTIVE SUMMARY", 12, "F2", primary);
+          y -= 16;
+          const cards = [
+            ["TOTAL ITEMS", m.totalItems],
+            ["PURCHASE VALUE", money(m.totalPurchaseValue)],
+            ["CURRENT VALUE", money(m.currentValue)],
+            ["UNDER WARRANTY", m.itemsUnderWarranty]
+          ];
+          const gap=8, cardW=(contentWidth-gap*3)/4, cardH=42;
+          cards.forEach((c,i)=>{
+            const x=margin+i*(cardW+gap);
+            rect(stream,x,y-cardH,cardW,cardH,lightRed);
+            text(stream,x+9,y-15,c[0],6.5,"F2",muted);
+            text(stream,x+9,y-33,c[1],10,"F2",primary);
+          });
+          y -= cardH + 20;
+        }
+
+        const drawTableHeader = (cols, widths, headers) => {
+          need(28);
+          rect(stream, margin, y-22, contentWidth, 22, primary);
+          let x=margin;
+          headers.forEach((h,i)=>{
+            text(stream,x+5,y-14,h,7,"F2",[255,255,255]);
+            x += widths[i];
+          });
+          y -= 22;
+        };
+
+        // Inventory table
+        text(stream, margin, y, "INVENTORY ITEMS", 12, "F2", primary);
+        y -= 12;
+        const iw=[24,122,72,74,74,70,123];
+        drawTableHeader(iw, iw, ["#","ITEM","ROOM","CATEGORY","PURCHASE","CURRENT","CONDITION / DETAILS"]);
+
+        tracker.items.forEach((item,i)=>{
+          const rowH=25;
+          need(rowH);
+          if (i%2===0) rect(stream,margin,y-rowH,contentWidth,rowH,[252,250,248]);
+          let x=margin;
+          const vals=[
+            i+1,item.name,item.room,item.category,money(item.purchasePrice),money(item.currentValue),
+            `${item.condition || "-"} • ${item.brand || "-"}${item.model ? " / "+item.model : ""}`
+          ];
+          vals.forEach((v,j)=>{
+            text(stream,x+5,y-15,safe(v).slice(0, j===1?27:j===6?34:16),7,"F1",dark);
+            x+=iw[j];
+          });
+          line(stream,margin,y-rowH,margin+contentWidth,y-rowH,border,0.45);
+          y-=rowH;
+        });
+
+        if (tracker.warranties.length) {
+          y -= 18;
+          text(stream, margin, y, "WARRANTY REGISTER", 12, "F2", primary);
+          y -= 12;
+          const ww=[145,115,90,90,100];
+          drawTableHeader(ww,ww,["ITEM","PROVIDER","START","EXPIRY","STATUS"]);
+          tracker.warranties.forEach((w,i)=>{
+            const item=tracker.items.find(x=>x.id===w.itemId);
+            const rowH=23;
+            need(rowH);
+            if(i%2===0) rect(stream,margin,y-rowH,contentWidth,rowH,[252,250,248]);
+            const vals=[item?item.name:"Unknown Item",w.provider||"-",fmtDate(w.startDate),fmtDate(w.expiryDate),
+              w.expiryDate ? (new Date(w.expiryDate) >= new Date() ? "Active" : "Expired") : "-"];
+            let x=margin;
+            vals.forEach((v,j)=>{ text(stream,x+5,y-14,safe(v).slice(0,22),7,"F1",dark); x+=ww[j]; });
+            line(stream,margin,y-rowH,margin+contentWidth,y-rowH,border,0.45);
+            y-=rowH;
+          });
+        }
+
+        need(65);
+        y -= 20;
+        rect(stream,margin,y-52,contentWidth,52,lightRed);
+        text(stream,margin+12,y-16,"REPORT TOTALS",9,"F2",primary);
+        const m=tracker.getMetrics();
+        text(stream,margin+12,y-33,`Items: ${m.totalItems}   •   Purchase Value: ${money(m.totalPurchaseValue)}   •   Current Value: ${money(m.currentValue)}`,8,"F1",dark);
+        text(stream,margin+12,y-46,`Items Under Warranty: ${m.itemsUnderWarranty}   •   Warranties Expiring Soon: ${m.expiringWarranties}`,8,"F1",dark);
+
+        finishPage();
+
+        objects[catalogId-1]=`<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
+        objects[pagesId-1]=`<< /Type /Pages /Kids [${pageIds.map(id=>`${id} 0 R`).join(" ")}] /Count ${pageIds.length} >>`;
+
+        let pdf="%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+        const offsets=[0];
+        objects.forEach((obj,index)=>{
+          offsets.push(new TextEncoder().encode(pdf).length);
+          pdf+=`${index+1} 0 obj\n${obj}\nendobj\n`;
+        });
+        const xrefOffset=new TextEncoder().encode(pdf).length;
+        pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
+        for(let i=1;i<=objects.length;i++) pdf+=`${String(offsets[i]).padStart(10,"0")} 00000 n \n`;
+        pdf+=`trailer\n<< /Size ${objects.length+1} /Root ${catalogId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`;
+        return new Blob([new TextEncoder().encode(pdf)],{type:"application/pdf"});
+      }
+
+      // PDF BRANDING FORM
+      document.getElementById("pdfBrandingForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("reportTitle").value.trim() || "HOME INVENTORY REPORT";
+        const brandName = document.getElementById("reportBrandName").value.trim();
+        const includeDate = document.getElementById("reportDate").checked;
+        const includeSummary = document.getElementById("reportIncludeSummary").checked;
+
+        const blob = createInventoryPDF({title, brandName, includeDate, includeSummary});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        const safeBrand = brandName.replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "");
+        link.download = safeBrand
+          ? `${safeBrand}-inventory-report.pdf`
+          : `inventory-report-${new Date().toISOString().split("T")[0]}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+
+        document.getElementById("pdfBrandingModal").classList.remove("active");
+        UIController.showToast("Professional PDF report exported successfully", "success");
+      });
+
+      document.getElementById("closePdfBrandingModal").addEventListener("click", () => {
+        document.getElementById("pdfBrandingModal").classList.remove("active");
+      });
+
+      document.getElementById("cancelPdfBrandingBtn").addEventListener("click", () => {
+        document.getElementById("pdfBrandingModal").classList.remove("active");
+      });
+
+      // CATEGORY MANAGEMENT
+      document.getElementById("manageCategoriesBtn").addEventListener("click", () => {
+        openTab("categories");
+      });
+
+      document.getElementById("addCategoryBtn").addEventListener("click", () => {
+        editingCategoryName = null;
+        document.getElementById("categoryModalTitle").textContent = "Add Category";
+        document.getElementById("categoryName").value = "";
+        document.getElementById("selectedIcon").value = "";
+        UIController.renderIconSelector();
+        document.getElementById("categoryModal").classList.add("active");
+      });
+
+      document.getElementById("categoryForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const categoryName = document.getElementById("categoryName").value;
+        const selectedIcon = document.getElementById("selectedIcon").value || "📦";
+
+        if (!categoryName.trim()) {
+          UIController.showToast("Category name cannot be empty", "error");
+          return;
+        }
+
+        if (editingCategoryName) {
+          tracker.updateCategory(editingCategoryName, { name: categoryName, icon: selectedIcon });
+          UIController.showToast("Category updated", "success");
+        } else {
+          if (tracker.addCategory({ name: categoryName, icon: selectedIcon })) {
+            UIController.showToast("Category added", "success");
+          } else {
+            UIController.showToast("Category already exists", "error");
+            return;
+          }
+        }
+
+        document.getElementById("categoryModal").classList.remove("active");
+        UIController.populateSelects();
+        UIController.renderCategoriesTable();
+      });
+
+      document.getElementById("closeCategoryModal").addEventListener("click", () => {
+        document.getElementById("categoryModal").classList.remove("active");
+      });
+
+      document.getElementById("cancelCategoryBtn").addEventListener("click", () => {
+        document.getElementById("categoryModal").classList.remove("active");
+      });
+
+      // DARK MODE
+      document.getElementById("modeToggle").addEventListener("click", () => {
+        document.body.classList.toggle("dark-mode");
+        localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+      });
+
+      // MODAL CONTROLS
+      document.getElementById("addItemBtn").addEventListener("click", openItemModal);
+      document.getElementById("closeItemModal").addEventListener("click", closeItemModal);
+      document.getElementById("cancelItemBtn").addEventListener("click", closeItemModal);
+
+      document.getElementById("addWarrantyBtn").addEventListener("click", openWarrantyModal);
+      document.getElementById("closeWarrantyModal").addEventListener("click", closeWarrantyModal);
+      document.getElementById("cancelWarrantyBtn").addEventListener("click", closeWarrantyModal);
+
+      document.getElementById("aboutLink").addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("aboutModal").classList.add("active");
+      });
+
+      document.getElementById("closeAboutModal").addEventListener("click", () => {
+        document.getElementById("aboutModal").classList.remove("active");
+      });
+
+      document.getElementById("closeImageModal").addEventListener("click", closeImageModal);
+
+      // NAVIGATION
+      document.querySelectorAll(".nav-item[data-tab]").forEach((item) => {
+        item.addEventListener("click", () => {
+          openTab(item.dataset.tab);
+        });
+      });
+
+      // Close modals on outside click
+      window.addEventListener("click", (e) => {
+        if (e.target.classList.contains("modal")) {
+          e.target.classList.remove("active");
+        }
+      });
+
+      // INITIALIZE
+      function init() {
+        if (localStorage.getItem("darkMode") === "true") {
+          document.body.classList.add("dark-mode");
+        }
+
+        UIController.populateSelects();
+        UIController.renderDashboard();
+        UIController.renderDashboardDonuts();
+        UIController.renderRoomChart();
+        UIController.renderCategoryChart();
+        UIController.renderWarrantyChart();
+        UIController.renderCategoriesTable();
+        UIController.renderIconSelector();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
